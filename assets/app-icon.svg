@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="sqClip"><path d="M 350.17,0.00 L 673.83,0.00 C 774.66,0.00 825.08,0.00 879.35,17.16 C 938.60,38.73 985.27,85.40 1006.84,144.65 C 1024.00,198.92 1024.00,249.34 1024.00,350.17 L 1024.00,673.83 C 1024.00,774.66 1024.00,825.08 1006.84,879.35 C 985.27,938.60 938.60,985.27 879.35,1006.84 C 825.08,1024.00 774.66,1024.00 673.83,1024.00 L 350.17,1024.00 C 249.34,1024.00 198.92,1024.00 144.65,1006.84 C 85.40,985.27 38.73,938.60 17.16,879.35 C 0.00,825.08 0.00,774.66 0.00,673.83 L 0.00,350.17 C 0.00,249.34 0.00,198.92 17.16,144.65 C 38.73,85.40 85.40,38.73 144.65,17.16 C 198.92,0.00 249.34,0.00 350.17,0.00 Z"/></clipPath>
+
+    <linearGradient id="baseBg" x1="10%" y1="4%" x2="90%" y2="96%">
+      <stop offset="0%" stop-color="#FDFDFE"/>
+      <stop offset="36%" stop-color="#F5F6F9"/>
+      <stop offset="72%" stop-color="#ECEFF4"/>
+      <stop offset="100%" stop-color="#E1E5EE"/>
+    </linearGradient>
+
+    <radialGradient id="topSheen" cx="22%" cy="14%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="champagneBreath" cx="30%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#EBD3A9" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#E6CFA8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#E6CFA8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glacialMist1" cx="76%" cy="22%" r="46%">
+      <stop offset="0%" stop-color="#A6D9EE" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#A6D9EE" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#A6D9EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glacialMist2" cx="50%" cy="76%" r="42%">
+      <stop offset="0%" stop-color="#B1DDF0" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#B1DDF0" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#B1DDF0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bottomVelvet" cx="84%" cy="90%" r="58%">
+      <stop offset="0%" stop-color="#C5CDD9" stop-opacity="0.38"/>
+      <stop offset="52%" stop-color="#D3DAE6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#D3DAE6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="rimOuter" x1="8%" y1="6%" x2="92%" y2="94%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="30%" stop-color="#DCE8F2" stop-opacity="0.72"/>
+      <stop offset="54%" stop-color="#C2CBD9" stop-opacity="0.54"/>
+      <stop offset="78%" stop-color="#E4D4BA" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#B4BFCE" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="rimInner" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="78%" stop-color="#EAF5FA" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#F3E7D2" stop-opacity="0.50"/>
+    </linearGradient>
+
+    <linearGradient id="slotTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C7D0DD" stop-opacity="0.74"/>
+      <stop offset="50%" stop-color="#DCE3EE" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#F6F8FC" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <filter id="glowHuge" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="shadowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadowMid" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <linearGradient id="qPearl" x1="14%" y1="4%" x2="86%" y2="96%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.97"/>
+      <stop offset="46%" stop-color="#ECEFF5" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#D2DAE7" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="qChampagne" x1="14%" y1="4%" x2="86%" y2="96%">
+      <stop offset="0%" stop-color="#FAF0DC" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="#E2C798" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#C5A067" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="qGlacial" x1="14%" y1="4%" x2="86%" y2="96%">
+      <stop offset="0%" stop-color="#EDF7FC" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="#BADCEB" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#8ABBD3" stop-opacity="0.86"/>
+    </linearGradient>
+
+    <linearGradient id="qRimPearl" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#B5C0D2" stop-opacity="0.54"/>
+    </linearGradient>
+    <linearGradient id="qRimChampagne" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#F1DCBA" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#B48C50" stop-opacity="0.54"/>
+    </linearGradient>
+    <linearGradient id="qRimGlacial" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="50%" stop-color="#CEE9F5" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#70A4BE" stop-opacity="0.54"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#sqClip)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#baseBg)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#bottomVelvet)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#glacialMist1)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#glacialMist2)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#champagneBreath)"/>
+    <ellipse cx="360" cy="160" rx="680" ry="400" fill="url(#topSheen)"/>
+
+    <!-- Ambient halos behind the three mixer channels -->
+    <ellipse cx="312" cy="390" rx="165" ry="150" fill="#EBD3A9" opacity="0.28" filter="url(#glowHuge)"/>
+    <ellipse cx="512" cy="610" rx="170" ry="150" fill="#9FD2E8" opacity="0.24" filter="url(#glowHuge)"/>
+    <ellipse cx="712" cy="490" rx="160" ry="145" fill="#C4D3E4" opacity="0.22" filter="url(#glowHuge)"/>
+
+    <!-- 3 vertical frosted fader slots (Dialogue / Music / SFX) -->
+    <rect x="292" y="218" width="40" height="588" rx="20" fill="url(#slotTrack)" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2.5"/>
+    <rect x="492" y="218" width="40" height="588" rx="20" fill="url(#slotTrack)" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2.5"/>
+    <rect x="692" y="218" width="40" height="588" rx="20" fill="url(#slotTrack)" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2.5"/>
+
+    <!-- Active liquid fill inside lower part of each fader slot -->
+    <rect x="298" y="388" width="28" height="412" rx="14" fill="url(#qChampagne)" opacity="0.58"/>
+    <rect x="498" y="618" width="28" height="182" rx="14" fill="url(#qGlacial)" opacity="0.64"/>
+    <rect x="698" y="502" width="28" height="298" rx="14" fill="url(#qPearl)" opacity="0.78"/>
+
+    <!-- Left Fader Cap (Dialogue: High Champagne Gold) -->
+    <rect x="234" y="330" width="156" height="96" rx="48" fill="#8C99AE" opacity="0.22" filter="url(#shadowSoft)"/>
+    <rect x="234" y="318" width="156" height="96" rx="48" fill="#DAB67B" opacity="0.34" filter="url(#glowSoft)"/>
+    <rect x="234" y="306" width="156" height="96" rx="48" fill="url(#qChampagne)"/>
+    <rect x="237" y="309" width="150" height="90" rx="45" fill="none" stroke="url(#qRimChampagne)" stroke-width="4.5"/>
+    <rect x="248" y="314" width="128" height="28" rx="14" fill="#FFFFFF" opacity="0.48" filter="url(#shadowMid)"/>
+    <rect x="276" y="351" width="72" height="6" rx="3" fill="#FFFFFF" opacity="0.72"/>
+
+    <!-- Center Fader Cap (Music: Smart-Ducked Glacial Blue) -->
+    <rect x="434" y="564" width="156" height="96" rx="48" fill="#8C99AE" opacity="0.22" filter="url(#shadowSoft)"/>
+    <rect x="434" y="552" width="156" height="96" rx="48" fill="#95C7DC" opacity="0.28" filter="url(#glowSoft)"/>
+    <rect x="434" y="540" width="156" height="96" rx="48" fill="url(#qGlacial)"/>
+    <rect x="437" y="543" width="150" height="90" rx="45" fill="none" stroke="url(#qRimGlacial)" stroke-width="4.5"/>
+    <rect x="448" y="548" width="128" height="28" rx="14" fill="#FFFFFF" opacity="0.48" filter="url(#shadowMid)"/>
+    <rect x="476" y="585" width="72" height="6" rx="3" fill="#FFFFFF" opacity="0.78"/>
+
+    <!-- Right Fader Cap (SFX: Balanced Pearl White) -->
+    <rect x="634" y="448" width="156" height="96" rx="48" fill="#8C99AE" opacity="0.22" filter="url(#shadowSoft)"/>
+    <rect x="634" y="436" width="156" height="96" rx="48" fill="#B5D5E4" opacity="0.22" filter="url(#glowSoft)"/>
+    <rect x="634" y="424" width="156" height="96" rx="48" fill="url(#qPearl)"/>
+    <rect x="637" y="427" width="150" height="90" rx="45" fill="none" stroke="url(#qRimPearl)" stroke-width="4.5"/>
+    <rect x="648" y="432" width="128" height="28" rx="14" fill="#FFFFFF" opacity="0.55" filter="url(#shadowMid)"/>
+    <rect x="676" y="469" width="72" height="6" rx="3" fill="#8A96A8" opacity="0.52"/>
+
+    <!-- Inner & Outer Liquid Glass Squircle Rims -->
+    <path d="M 353.65,11.00 L 670.35,11.00 C 769.02,11.00 818.35,11.00 871.45,27.79 C 929.43,48.89 975.11,94.57 996.21,152.55 C 1013.00,205.65 1013.00,254.98 1013.00,353.65 L 1013.00,670.35 C 1013.00,769.02 1013.00,818.35 996.21,871.45 C 975.11,929.43 929.43,975.11 871.45,996.21 C 818.35,1013.00 769.02,1013.00 670.35,1013.00 L 353.65,1013.00 C 254.98,1013.00 205.65,1013.00 152.55,996.21 C 94.57,975.11 48.89,929.43 27.79,871.45 C 11.00,818.35 11.00,769.02 11.00,670.35 L 11.00,353.65 C 11.00,254.98 11.00,205.65 27.79,152.55 C 48.89,94.57 94.57,48.89 152.55,27.79 C 205.65,11.00 254.98,11.00 353.65,11.00 Z" fill="none" stroke="url(#rimInner)" stroke-width="5"/>
+    <path d="M 351.12,3.00 L 672.88,3.00 C 773.12,3.00 823.24,3.00 877.19,20.06 C 936.10,41.50 982.50,87.90 1003.94,146.81 C 1021.00,200.76 1021.00,250.88 1021.00,351.12 L 1021.00,672.88 C 1021.00,773.12 1021.00,823.24 1003.94,877.19 C 982.50,936.10 936.10,982.50 877.19,1003.94 C 823.24,1021.00 773.12,1021.00 672.88,1021.00 L 351.12,1021.00 C 250.88,1021.00 200.76,1021.00 146.81,1003.94 C 87.90,982.50 41.50,936.10 20.06,877.19 C 3.00,823.24 3.00,773.12 3.00,672.88 L 3.00,351.12 C 3.00,250.88 3.00,200.76 20.06,146.81 C 41.50,87.90 87.90,41.50 146.81,20.06 C 200.76,3.00 250.88,3.00 351.12,3.00 Z" fill="none" stroke="url(#rimOuter)" stroke-width="3.5"/>
+  </g>
+</svg>
