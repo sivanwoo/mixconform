@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MixConform — 为剪辑师打造的 macOS 本地 AI 智能商业混音台</title>
+  <meta name="description" content="MixConform 是专为 Final Cut Pro 与 Premiere Pro 剪辑工作流打造的 Apple Silicon 本地 AI 智能商业混音软件。完全离线运行，支持白金液态玻璃界面、16:9 同步画面监看、中文自然语言修音与广播级响度交付。">
+  <meta name="theme-color" content="#EAEFF6">
+  <link rel="icon" type="image/svg+xml" href="assets/app-icon.svg">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/OPPOSans-Bold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/OPPOSans-Regular.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       Floating Platinum Liquid Glass Top Navigation
+       ====================================================================== -->
+  <div class="site-nav-wrap">
+    <header class="site-nav">
+      <a class="brand-link" href="#top" aria-label="MixConform 首页">
+        <img class="brand-icon" src="assets/app-icon.png" alt="MixConform 图标" width="32" height="32">
+        <span class="brand-wordmark">MixConform</span>
+        <span class="brand-ver-pill" data-ver-tag>v9.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#features">核心亮点</a>
+        <a href="#workflow">剪辑直连</a>
+        <a href="#models">本地模型</a>
+        <a href="#install">3 步安装</a>
+        <a href="#release">版本动态</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <a class="btn btn-primary btn-sm" data-dmg-link href="https://hf-mirror.com/SIVANWOO/MixConform-Release/resolve/main/MixConform-v9.0-macOS-AppleSilicon.dmg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>下载 macOS 版</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- ====================================================================
+         Hero Section + Live Interactive MixConform v9.0 Platinum Window
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Apple Silicon 原生 · 100% 本地离线 AI 混音 · <strong data-ver-tag>v9.0</strong> 正式版</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-main">把剪辑工程拖进来</span>
+            <span class="gold-ink">点一下直接出片</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            专为 Final Cut Pro 与 Premiere Pro 打造的本地 AI 商业混音台<br>
+            看懂画面情绪与人声节奏　离线完成棚录级精修与广播级交付
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" id="heroDownloadBtn" data-dmg-link href="https://hf-mirror.com/SIVANWOO/MixConform-Release/resolve/main/MixConform-v9.0-macOS-AppleSilicon.dmg">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>立即下载 macOS 安装包</span>
+              <span class="btn-dl-meta"><span data-ver-tag>v9.0</span> · <span data-dmg-size>2.9 MB</span></span>
+            </a>
+
+            <a class="btn btn-glass btn-lg" href="#install">
+              <span>查看 3 步安装指南</span>
+            </a>
+          </div>
+
+          <div class="hero-download-meta">
+            <div class="mirror-segmented" role="group" aria-label="下载线路切换">
+              <button type="button" class="mirror-btn active" data-mirror="hf-mirror">国内高速镜像 (hf-mirror)</button>
+              <button type="button" class="mirror-btn" data-mirror="huggingface">官方主站 (HuggingFace)</button>
+            </div>
+            <div class="hero-specs">
+              <span>Apple Silicon (M1 – M4)</span>
+              <i class="dot-sep" aria-hidden="true"></i>
+              <span>macOS <span data-min-macos>13.0</span>+</span>
+              <i class="dot-sep" aria-hidden="true"></i>
+              <span>首次安装包仅 <span data-dmg-size>2.9 MB</span></span>
+              <i class="dot-sep" aria-hidden="true"></i>
+              <span>软件内一键热更新免重下模型</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive MixConform v9.0 Platinum Light Liquid Glass Mockup -->
+        <div class="studio-showcase" aria-label="MixConform v9.0 白金液态玻璃交互预览">
+          <div class="studio-window">
+            <!-- macOS Zero-Sidebar Topbar -->
+            <div class="mc-topbar">
+              <div class="mc-topbar-left">
+                <span class="mac-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mc-logo">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                    <line x1="4" y1="10.5" x2="4" y2="13.5"/>
+                    <line x1="8" y1="7" x2="8" y2="17"/>
+                    <line x1="12" y1="3.5" x2="12" y2="20.5"/>
+                    <line x1="16" y1="7" x2="16" y2="17"/>
+                    <line x1="20" y1="10.5" x2="20" y2="13.5"/>
+                  </svg>
+                  MixConform
+                </span>
+              </div>
+
+              <div class="mc-project-chip" title="已载入 Final Cut Pro 工程">
+                <span class="chip-ok-dot" aria-hidden="true"></span>
+                <span>品牌春季_TVC_60s.fcpxml · 5 轨已就绪</span>
+              </div>
+
+              <div class="mc-topbar-right">
+                <button type="button" class="mc-tool-dot-btn" data-demo-tip="窗口置顶悬浮：支持浮在全屏 Final Cut Pro / Premiere 上方" aria-label="窗口置顶">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="17" x2="12" y2="22"/>
+                    <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>
+                  </svg>
+                </button>
+                <button type="button" class="mc-tool-dot-btn" data-demo-tip="迷你悬浮伴侣态（⌥⌘M）：贴边浮在剪辑时间线上随时混音" aria-label="迷你悬浮态">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="3"/>
+                    <rect x="11.5" y="10.5" width="7" height="6.5" rx="1.5" fill="currentColor" fill-opacity=".22"/>
+                  </svg>
+                </button>
+                <button type="button" class="mc-tool-dot-btn" data-demo-tip="剪辑插件中心：Premiere 一键装扩展 · FCP 免插件原生直连" aria-label="剪辑插件">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
+                    <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+                    <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+                    <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                  </svg>
+                </button>
+                <button type="button" class="mc-remix-pill" id="demoRemixBtn">智能重混</button>
+              </div>
+            </div>
+
+            <!-- Workspace Body -->
+            <div class="mc-body">
+              <div class="mc-action-bar">
+                <div class="mc-action-left">
+                  <span class="pill pill-gold" id="demoStatusBadge">已完成混音 · 广播级达标</span>
+                  <span class="mc-mini-pill">接缝已融合 3 处</span>
+                  <span class="mc-mini-pill">体检全通过</span>
+                </div>
+                <div class="mc-action-right">
+                  <button type="button" class="mc-mini-pill" data-demo-tip="支持自由单选或多选导出 48kHz / 24-bit Mix 总轨与各独立分轨 WAV">导出 WAV</button>
+                  <button type="button" class="mc-mini-pill wechat" data-demo-tip="画面零重编码，1 秒替换混音直出 .m4v 发微信给客户审片">发微信 .m4v</button>
+                  <button type="button" class="mc-mini-pill fcp-return" data-demo-tip="一键送回 Final Cut Pro / Premiere，自动带回全轨音量曲线与原生效果链">一键送回 FCP</button>
+                </div>
+              </div>
+
+              <!-- 16:9 Cinema Stage + Stereo Waveform -->
+              <div class="mc-stage-card">
+                <div class="mc-video-frame">
+                  <svg class="mc-video-scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="filmSun" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F6E1B8" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#D29F52" stop-opacity="0.06"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="238" cy="54" r="56" fill="url(#filmSun)"/>
+                    <path d="M0 142 Q88 106 164 128 T320 112 L320 180 L0 180 Z" fill="rgba(22,30,42,0.44)"/>
+                    <path d="M0 156 Q110 132 212 146 T320 136 L320 180 L0 180 Z" fill="rgba(16,22,32,0.58)"/>
+                    <line x1="20" y1="90" x2="300" y2="90" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 6"/>
+                  </svg>
+                  <div class="mc-video-top">
+                    <span class="mc-video-badge">16:9 同步画面</span>
+                    <span class="mc-video-tc" id="demoVideoTc">00:16.8 / 01:00.0</span>
+                  </div>
+                  <div class="mc-video-caption">
+                    <div class="mc-video-sub" id="demoSubtitle">“让每一帧画面，都有影院级呼吸感”</div>
+                    <div class="mc-video-progress"><i id="demoVideoBar"></i></div>
+                  </div>
+                </div>
+
+                <div class="mc-audio-col">
+                  <div class="mc-audio-top">
+                    <div class="ab-switch" role="tablist" aria-label="A/B 实时试听对比">
+                      <button type="button" class="ab-btn" data-ab="before" id="demoBtnA"><span class="ab-dot">A</span>听原声</button>
+                      <button type="button" class="ab-btn active" data-ab="after" id="demoBtnB"><span class="ab-dot">B</span>听混音后</button>
+                    </div>
+                    <div class="lufs-telemetry">
+                      <span class="lufs-badge" id="demoLufsReadout">-14.0 LUFS</span>
+                      <span id="demoPeakReadout">峰值 -1.1 dBTP</span>
+                    </div>
+                  </div>
+
+                  <div class="mc-wave-row">
+                    <div class="mc-wave-wrap" id="demoWaveWrap" title="点击波形任意位置跳转试听">
+                      <canvas id="demoWaveCanvas" width="580" height="88"></canvas>
+                      <div class="mc-playhead" id="demoPlayhead"></div>
+                    </div>
+                    <div class="mc-meters" aria-label="实时左右声道电平">
+                      <div class="mc-meter-col"><i id="demoMeterL"></i></div>
+                      <div class="mc-meter-col"><i id="demoMeterR"></i></div>
+                    </div>
+                  </div>
+
+                  <div class="mc-transport">
+                    <div class="mc-transport-left">
+                      <button type="button" class="mc-play-btn" id="demoPlayBtn" aria-label="播放或暂停演示">
+                        <svg class="ic-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7.6 5.65c0-.88.96-1.42 1.71-.97l10.1 6.03c.73.44.73 1.5 0 1.94l-10.1 6.03c-.75.45-1.71-.09-1.71-.97V5.65z"/></svg>
+                        <svg class="ic-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+                      </button>
+                      <span class="mc-tc" id="demoTimecode">00:16.8 / 01:00.0</span>
+                    </div>
+                    <span class="mc-hint-tag">交互演示：点播放 / 切 A/B / 拖下方推子或点 AI 指令体验</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Twin Bottom Cards -->
+              <div class="mc-twin-grid">
+                <!-- Left: Style Presets & 5-Bus Post-Faders -->
+                <div class="mc-subcard">
+                  <div class="mc-subhead">
+                    <h3>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="9" x2="5" y2="15"/><line x1="9.5" y1="5" x2="9.5" y2="19"/><line x1="14.5" y1="7" x2="14.5" y2="17"/><line x1="19" y1="10" x2="19" y2="14"/></svg>
+                      声音风格与 5 轨推子
+                    </h3>
+                    <span class="pill pill-neutral" id="demoLoudnessStandard">网络交付 · -14 LUFS</span>
+                  </div>
+
+                  <div class="mc-preset-row" id="demoPresets">
+                    <button type="button" class="mc-preset-btn active" data-preset="autoSmart">✨ 智能自动判断</button>
+                    <button type="button" class="mc-preset-btn" data-preset="warmTVC">💛 温情叙事 TVC</button>
+                    <button type="button" class="mc-preset-btn" data-preset="kidsLively">🎈 儿童母婴活泼</button>
+                    <button type="button" class="mc-preset-btn" data-preset="rhythmicBrand">⚡ 潮流节奏大片</button>
+                    <button type="button" class="mc-preset-btn" data-preset="voicePunch">🎙️ 15s 直出口播</button>
+                  </div>
+
+                  <div class="mc-faders" id="demoFaders">
+                    <div class="mc-fader-pod">
+                      <div class="mc-fader-top"><span class="mc-fader-name">对白</span><span class="mc-fader-val" data-fader-val="dialogue">+0.0 dB</span></div>
+                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="dialogue" aria-label="对白音量微调">
+                    </div>
+                    <div class="mc-fader-pod">
+                      <div class="mc-fader-top"><span class="mc-fader-name">同期</span><span class="mc-fader-val" data-fader-val="sync">+0.0 dB</span></div>
+                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="sync" aria-label="同期声音量微调">
+                    </div>
+                    <div class="mc-fader-pod">
+                      <div class="mc-fader-top"><span class="mc-fader-name">音乐</span><span class="mc-fader-val" data-fader-val="music">+0.0 dB</span></div>
+                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="music" aria-label="音乐音量微调">
+                    </div>
+                    <div class="mc-fader-pod">
+                      <div class="mc-fader-top"><span class="mc-fader-name">动效</span><span class="mc-fader-val" data-fader-val="sfx">+0.0 dB</span></div>
+                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="sfx" aria-label="动效音量微调">
+                    </div>
+                    <div class="mc-fader-pod">
+                      <div class="mc-fader-top"><span class="mc-fader-name">环境</span><span class="mc-fader-val" data-fader-val="ambience">-0.5 dB</span></div>
+                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="-0.5" data-fader="ambience" aria-label="环境音量微调">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: AI Director & Natural Language Refine -->
+                <div class="mc-subcard">
+                  <div class="mc-subhead">
+                    <h3>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+                      AI 智能修音
+                    </h3>
+                    <span class="pill pill-ok">本机离线推理</span>
+                  </div>
+
+                  <p class="mc-ai-summary" id="demoAiSummary">
+                    ✨ 已自动识别温柔旁白与弦乐铺底：对白经棚录精修提亮 1.2 dB，音乐在说话句间采用 S 曲线柔和呼吸避让，3 处音乐剪辑硬切口已自动融合。
+                  </p>
+
+                  <div class="mc-ai-chips" id="demoAiChips">
+                    <button type="button" class="mc-ai-chip" data-ai-prompt="musicUp">前6s音乐饱满</button>
+                    <button type="button" class="mc-ai-chip" data-ai-prompt="voiceClear">人声更清晰</button>
+                    <button type="button" class="mc-ai-chip" data-ai-prompt="softHigh">柔和不刺耳</button>
+                    <button type="button" class="mc-ai-chip" data-ai-prompt="sfxPunch">音效更突出</button>
+                  </div>
+
+                  <form class="mc-ai-input-row" id="demoAiForm">
+                    <input class="mc-ai-fake-input" id="demoAiInput" type="text" placeholder="像发微信一样提意见，例如：前6秒音乐加大，配音不变…">
+                    <button type="submit" class="mc-ai-send-btn">微调</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 1: Core Highlights Bento Grid
+         ==================================================================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Core Highlights</div>
+          <h2 class="section-title">告别繁琐调音参数　专注剪辑出片</h2>
+          <p class="section-desc">
+            把传统音频后期里繁琐的降噪、人声修音、音乐避让、切口修补与响度合规，全部压缩进一个干净通透的白金玻璃窗口里。
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="glass-card interactive feature-card">
+            <div class="feature-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="14" rx="3"/>
+                <path d="M8 21h8"/><path d="M12 18v3"/>
+                <polygon points="10 8.5 15 11 10 13.5 10 8.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3>16:9 同步画面 &amp; A/B 等响度秒切</h3>
+            <p>
+              拖入样片即可边看画面边听声纹。空格播放、Tab 零延迟切换原声与混音并自动拉齐响度对比；按住波形框选局部区间，直接做 0.4s 平滑曲线微调。
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">内嵌硬件解码画面</span>
+              <span class="feature-tag">选区局部音量曲线</span>
+            </div>
+          </article>
+
+          <article class="glass-card interactive feature-card">
+            <div class="feature-icon cyan">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                <path d="M5 19h14"/>
+              </svg>
+            </div>
+            <h3>像发微信一样用中文大白话修音</h3>
+            <p>
+              内置本地全模态 AI 视听导演，看懂镜头情绪并听懂中文口语指令——「前 6 秒音乐加大，配音不变」「高频柔和护童声」，秒级重算不用推倒重来。
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Gemma 4 / Qwen3-Omni</span>
+              <span class="feature-tag">7 套商业广告预设</span>
+            </div>
+          </article>
+
+          <article class="glass-card interactive feature-card">
+            <div class="feature-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="10" x2="4" y2="14"/>
+                <line x1="8" y1="6" x2="8" y2="18"/>
+                <line x1="12" y1="3" x2="12" y2="21"/>
+                <line x1="16" y1="7" x2="16" y2="17"/>
+                <line x1="20" y1="10" x2="20" y2="14"/>
+              </svg>
+            </div>
+            <h3>旗舰声学四件套 &amp; 智能接缝融合</h3>
+            <p>
+              集成 RoFormer 人声拆轨、MossFormer2 48kHz 降噪、Resemble 棚录重建与 CLAP 音效材质识别；自动识别并修补音乐硬切口，进阶支持 ACE-Step 1.5 编曲桥接。
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">CoreML 神经引擎加速</span>
+              <span class="feature-tag">自然避让不压爆</span>
+            </div>
+          </article>
+
+          <article class="glass-card interactive feature-card">
+            <div class="feature-icon cyan">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3>多音乐 OP 批量混音 &amp; 1 秒发微信 .m4v</h3>
+            <p>
+              保留已精修的 VO 与音效缓存，直接拖入多首备选配乐一键批量混出所有 OP；画面零重编码 1 秒换音直出 <code>.m4v</code> 发微信给客户选歌审片。
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">多 OP 零延迟对比</span>
+              <span class="feature-tag">48kHz / 24-bit WAV</span>
+            </div>
+          </article>
+
+          <article class="glass-card interactive feature-card">
+            <div class="feature-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <rect x="11.5" y="10.5" width="7" height="6.5" rx="1.5" fill="currentColor" fill-opacity=".22"/>
+              </svg>
+            </div>
+            <h3>零侧边栏界面 &amp; 迷你悬浮伴侣态</h3>
+            <p>
+              原生 macOS 液态玻璃质感，告别密密麻麻的层级菜单。支持窗口置顶与 <code>⌥⌘M</code> 迷你悬浮态，安静贴边浮在全屏剪辑软件上方随叫随到。
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">窗口置顶悬浮</span>
+              <span class="feature-tag">导出快照无损续调</span>
+            </div>
+          </article>
+
+          <article class="glass-card interactive feature-card">
+            <div class="feature-icon cyan">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <h3>100% 本地离线运行，严守商业保密</h3>
+            <p>
+              全部 AI 模型在你的 Apple Silicon 芯片本地运行，无需登录账号、无需付费订阅，未上线的商业广告、品牌大片与明星配音素材绝不离开本机硬盘。
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">零云端上传</span>
+              <span class="feature-tag">无订阅无限制</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 2: NLE Roundtrip Integration (FCP & Premiere Pro)
+         ==================================================================== -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Seamless Roundtrip</div>
+          <h2 class="section-title">无缝嵌入你每天在用的剪辑软件</h2>
+          <p class="section-desc">
+            不改变原有剪辑习惯：不管用 Final Cut Pro 还是 Premiere Pro，混完都能把成品音轨与原生音量曲线直接送回时间线。
+          </p>
+        </div>
+
+        <div class="nle-grid">
+          <div class="glass-card nle-card">
+            <div class="nle-head">
+              <img class="nle-official-icon" src="assets/fcp-icon.png" alt="Final Cut Pro 官方图标" width="56" height="56">
+              <div class="nle-head-text">
+                <h3>Final Cut Pro <span class="pill pill-ok">免插件 · 原生直连</span></h3>
+                <p>支持 Final Cut Pro 10 / 11 / Creator Studio，原生双向直连开箱即用</p>
+              </div>
+            </div>
+            <div class="nle-steps">
+              <div class="nle-step">
+                <span class="nle-step-num">1</span>
+                <strong>零安装即用</strong>
+                <span>不依赖第三方插件签名，装完 MixConform 直接生效。</span>
+              </div>
+              <div class="nle-step">
+                <span class="nle-step-num">2</span>
+                <strong>直拖 + 置顶</strong>
+                <span>开启窗口置顶浮在全屏 FCP 上方，把项目直接拖进窗口。</span>
+              </div>
+              <div class="nle-step">
+                <span class="nle-step-num">3</span>
+                <strong>一键送回时间线</strong>
+                <span>混完点「送回 FCP」，自动弹出导入确认并带回 WAV 与原生效果。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card nle-card">
+            <div class="nle-head">
+              <img class="nle-official-icon" src="assets/pr-icon.png" alt="Adobe Premiere Pro 官方图标" width="56" height="56">
+              <div class="nle-head-text">
+                <h3>Adobe Premiere Pro <span class="pill pill-cyan">内置扩展一键装</span></h3>
+                <p>支持 Premiere Pro 2020 – 2027+，软件内点一下自动配好加载权限</p>
+              </div>
+            </div>
+            <div class="nle-steps">
+              <div class="nle-step">
+                <span class="nle-step-num">1</span>
+                <strong>软件内一键安装</strong>
+                <span>点右上角剪辑插件图标一键安装扩展，免输密码自动开 CEP 权限。</span>
+              </div>
+              <div class="nle-step">
+                <span class="nle-step-num">2</span>
+                <strong>扩展面板直发</strong>
+                <span>在 Pr 顶部菜单「窗口 → 扩展 → MixConform」一键发送当前序列。</span>
+              </div>
+              <div class="nle-step">
+                <span class="nle-step-num">3</span>
+                <strong>混完自动贴轨</strong>
+                <span>点「送回 Pr」即可在序列中自动贴回混音成品或挂载原生效果链。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card nle-extra-strip">
+          <strong>除了剪辑工程，也支持更灵活的日常交付方式：</strong>
+          <div class="nle-extra-pills">
+            <span class="pill pill-neutral">独立分轨 WAV 拖入</span>
+            <span class="pill pill-neutral">拖回成品 WAV 无损续调</span>
+            <span class="pill pill-neutral">同系列改版配方一键沿用</span>
+            <span class="pill pill-gold">48kHz / 24-bit Mix + 分轨输出</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 3: Hardware-Adaptive Local Model Center (16GB vs 32GB+)
+         ==================================================================== -->
+    <section class="section" id="models">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Apple Silicon Model Hub</div>
+          <h2 class="section-title">2.9 MB 轻量直装　模型按内存自动选配</h2>
+          <p class="section-desc">
+            软件本体仅 2.9 MB，秒级下载即刻启动。进入「设置 → 模型中心」点击「按本机配置一键装齐」，按本机内存自动通过国内镜像断点续传。
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <article class="glass-card tier-card">
+            <div class="tier-top">
+              <div>
+                <h3>16GB / 24GB 轻量流畅套</h3>
+                <p class="tier-sub">MacBook Air / Pro 轻薄剪辑本首选，流畅运行不爆内存</p>
+              </div>
+              <span class="pill pill-cyan">16GB 友好</span>
+            </div>
+            <ul class="tier-list">
+              <li>
+                <div>
+                  <span class="item-title">核心运行环境（Python MLX + CoreML）</span>
+                  <span class="item-desc">Apple Silicon GPU 与神经引擎底座，含节拍/调性/底噪加速</span>
+                </div>
+                <span class="item-size">约 1.3 GB</span>
+              </li>
+              <li>
+                <div>
+                  <span class="item-title">旗舰声学权重四件套</span>
+                  <span class="item-desc">RoFormer 拆轨 + MossFormer2 降噪 + Resemble 棚录 + CLAP 音效</span>
+                </div>
+                <span class="item-size">约 2.8 GB</span>
+              </li>
+              <li>
+                <div>
+                  <span class="item-title">AI 视听导演 · Gemma 4 E4B（4-bit）</span>
+                  <span class="item-desc">轻量全模态看画面、听对白并响应中文大白话微调指令</span>
+                </div>
+                <span class="item-size">约 4.8 GB</span>
+              </li>
+            </ul>
+            <div class="tier-foot">
+              <span>首次一键拉齐总计（支持断点续传）</span>
+              <strong>约 8.9 GB</strong>
+            </div>
+          </article>
+
+          <article class="glass-card tier-card featured">
+            <div class="tier-top">
+              <div>
+                <h3>32GB+ 旗舰顶配套</h3>
+                <p class="tier-sub">M Pro / Max / Ultra 工作站推荐，更细腻的商业广告听感把握</p>
+              </div>
+              <span class="pill pill-gold">工作站推荐</span>
+            </div>
+            <ul class="tier-list">
+              <li>
+                <div>
+                  <span class="item-title">核心运行环境（Python MLX + CoreML）</span>
+                  <span class="item-desc">Apple Silicon GPU 与神经引擎底座，全自动拉取配置</span>
+                </div>
+                <span class="item-size">约 1.3 GB</span>
+              </li>
+              <li>
+                <div>
+                  <span class="item-title">旗舰声学权重四件套</span>
+                  <span class="item-desc">RoFormer 拆轨 + MossFormer2 降噪 + Resemble 棚录 + CLAP 音效</span>
+                </div>
+                <span class="item-size">约 2.8 GB</span>
+              </li>
+              <li>
+                <div>
+                  <span class="item-title">AI 视听导演 · Qwen3-Omni-30B（4-bit）</span>
+                  <span class="item-desc">顶配离线全模态导演，精准拿捏中文语境、情绪张力与分段节奏</span>
+                </div>
+                <span class="item-size">约 19.5 GB</span>
+              </li>
+            </ul>
+            <div class="tier-foot">
+              <span>首次一键拉齐总计（支持断点续传）</span>
+              <strong>约 23.6 GB</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="glass-card optional-packs-bar">
+          <div class="optional-packs-info">
+            <h4>进阶可选扩展包（不安装也能正常完整混音）</h4>
+            <p>需要更深度的曲风结构分析或音乐硬切口 AI 重新编曲时，再按需在模型中心单独下载即可。</p>
+          </div>
+          <div class="optional-pack-chips">
+            <span class="pill pill-neutral">听觉大脑扩展包 MuQ + SongFormer · 5.1 GB</span>
+            <span class="pill pill-neutral">AI 编曲接缝桥接 ACE-Step 1.5 · 7.2 GB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 4: 3-Step Installation & First Launch Guide
+         ==================================================================== -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">3-Step Quick Start</div>
+          <h2 class="section-title">三步轻松装好　后续升级一键直达</h2>
+          <p class="section-desc">
+            从下载安装到自动配齐本地 AI 模型，三步即可进入混音工作状态，后续版本升级全程无感热更新。
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card install-step-card">
+            <div class="step-badge-row">
+              <span class="step-index">STEP 01</span>
+              <span class="pill pill-gold" data-dmg-size>2.9 MB</span>
+            </div>
+            <h3>下载 DMG 并拖入「应用程序」</h3>
+            <p>
+              点击下载最新版 Apple Silicon 安装镜像，双击打开后，将左侧的 <strong>MixConform.app</strong> 拖入右侧 <strong>Applications</strong>（应用程序）文件夹。
+            </p>
+            <div style="margin-top:auto">
+              <a class="btn btn-glass btn-sm" style="width:100%" data-dmg-link href="https://hf-mirror.com/SIVANWOO/MixConform-Release/resolve/main/MixConform-v9.0-macOS-AppleSilicon.dmg">
+                下载 macOS 安装镜像 (.dmg)
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card install-step-card">
+            <div class="step-badge-row">
+              <span class="step-index">STEP 02</span>
+              <span class="pill pill-cyan">仅首次需要</span>
+            </div>
+            <h3>解除 macOS 首次打开拦截</h3>
+            <p>
+              若首次双击提示「无法验证开发者」或「已损坏」，打开 Mac「终端」粘贴运行下面这一行命令后重新双击打开即可永久放行：
+            </p>
+            <div class="cmd-box">
+              <div class="cmd-box-head">
+                <span class="cmd-box-label">终端一键放行命令</span>
+                <button type="button" class="copy-btn" data-copy-target="xattrCmd">复制命令</button>
+              </div>
+              <code id="xattrCmd">xattr -cr /Applications/MixConform.app</code>
+            </div>
+          </article>
+
+          <article class="glass-card install-step-card">
+            <div class="step-badge-row">
+              <span class="step-index">STEP 03</span>
+              <span class="pill pill-ok">国内镜像直下</span>
+            </div>
+            <h3>一键装齐模型，后续无感热更新</h3>
+            <p>
+              打开软件右上角 <strong>「设置 → 模型中心」</strong> 点击 <strong>「按本机配置一键装齐」</strong>。以后发布新版时，只需点「检查更新 → 一键更新并重启」，几秒更新本体且完整保留所有已下模型。
+            </p>
+            <div class="cmd-box">
+              <div class="cmd-box-head">
+                <span class="cmd-box-label">后续更新入口</span>
+                <span class="pill pill-ok" style="padding:3px 8px;font-size:11px">仅 <span data-zip-size>2.6 MB</span></span>
+              </div>
+              <code>设置 → 外观与输出 → 检查更新</code>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 5: Live Auto-Synced Release Manifest & Checksum
+         ==================================================================== -->
+    <section class="section" id="release">
+      <div class="container">
+        <div class="glass-card release-card">
+          <div>
+            <div class="release-head-row">
+              <span class="pill pill-gold" data-ver-tag>v9.0</span>
+              <span class="pill pill-ok" id="syncStatusPill">已就绪 · 自动同步最新版本清单</span>
+            </div>
+            <h2>MixConform <span data-ver-tag>v9.0</span> 正式版发布说明</h2>
+            <p class="release-notes" id="releaseNotesText">
+              MixConform v9.0 正式版：零侧边栏液态玻璃界面、16:9 内嵌视频预览、迷你悬浮态、选区锁定、模型中心自由选配与软件一键热更新。
+            </p>
+
+            <div class="release-meta-grid">
+              <div class="release-meta-cell">
+                <span>发布日期</span>
+                <strong id="releaseDateText">2026-12-29</strong>
+              </div>
+              <div class="release-meta-cell">
+                <span>最低系统要求</span>
+                <strong>macOS <span data-min-macos>13.0</span>+ · M芯片</strong>
+              </div>
+              <div class="release-meta-cell">
+                <span>DMG / 热更新包</span>
+                <strong><span data-dmg-size>2.9 MB</span> / <span data-zip-size>2.6 MB</span></strong>
+              </div>
+            </div>
+
+            <div class="sha-row">
+              <code id="dmgShaText" title="DMG 安装包 SHA-256 校验值">SHA-256: a3252351fc49b4dae2afc121890768d3d71a064575f2a7799e44d4f35a7dae4e</code>
+              <button type="button" class="copy-btn" data-copy-sha>复制校验</button>
+            </div>
+          </div>
+
+          <div class="release-side">
+            <img class="release-side-icon" src="assets/app-icon.png" alt="MixConform 应用图标" width="58" height="58">
+            <div class="release-side-title">获取 MixConform <span data-ver-tag>v9.0</span></div>
+            <div class="release-side-sub" id="activeRouteNote">当前线路：国内高速镜像 (hf-mirror.com)</div>
+            <a class="btn btn-primary" data-dmg-link href="https://hf-mirror.com/SIVANWOO/MixConform-Release/resolve/main/MixConform-v9.0-macOS-AppleSilicon.dmg">
+              下载 DMG 安装包 (<span data-dmg-size>2.9 MB</span>)
+            </a>
+            <a class="release-alt-link" id="altMirrorLink" href="https://huggingface.co/SIVANWOO/MixConform-Release/resolve/main/MixConform-v9.0-macOS-AppleSilicon.dmg" target="_blank" rel="noopener">
+              备用：从 HuggingFace 官方主站下载
+            </a>
+            <a class="release-alt-link" href="https://huggingface.co/SIVANWOO/MixConform-Release" target="_blank" rel="noopener">
+              查看全部发布文件仓库 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-icon" src="assets/app-icon.png" alt="" width="24" height="24">
+        <span><strong>MixConform</strong> · Apple Silicon 本地离线 AI 混音台</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">核心亮点</a>
+        <a href="#workflow">剪辑直连</a>
+        <a href="#models">本地模型</a>
+        <a href="#install">安装指南</a>
+        <a href="https://huggingface.co/SIVANWOO/MixConform-Release" target="_blank" rel="noopener">发布仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
