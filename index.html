@@ -102,9 +102,9 @@
           </div>
         </div>
 
-        <!-- Interactive MixConform v9.0 Platinum Light Liquid Glass Mockup -->
-        <div class="studio-showcase" aria-label="MixConform v9.0 白金液态玻璃交互预览">
-          <div class="studio-window">
+        <!-- Static MixConform v9.0 Platinum Light Liquid Glass UI Showcase -->
+        <div class="studio-showcase" aria-label="MixConform v9.0 白金液态玻璃界面展示">
+          <div class="studio-window is-static">
             <!-- macOS Zero-Sidebar Topbar -->
             <div class="mc-topbar">
               <div class="mc-topbar-left">
@@ -121,33 +121,33 @@
                 </span>
               </div>
 
-              <div class="mc-project-chip" title="已载入 Final Cut Pro 工程">
+              <div class="mc-project-chip">
                 <span class="chip-ok-dot" aria-hidden="true"></span>
                 <span>品牌春季_TVC_60s.fcpxml · 5 轨已就绪</span>
               </div>
 
               <div class="mc-topbar-right">
-                <button type="button" class="mc-tool-dot-btn" data-demo-tip="窗口置顶悬浮：支持浮在全屏 Final Cut Pro / Premiere 上方" aria-label="窗口置顶">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <span class="mc-tool-dot-btn" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="17" x2="12" y2="22"/>
                     <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>
                   </svg>
-                </button>
-                <button type="button" class="mc-tool-dot-btn" data-demo-tip="迷你悬浮伴侣态（⌥⌘M）：贴边浮在剪辑时间线上随时混音" aria-label="迷你悬浮态">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </span>
+                <span class="mc-tool-dot-btn" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="16" rx="3"/>
                     <rect x="11.5" y="10.5" width="7" height="6.5" rx="1.5" fill="currentColor" fill-opacity=".22"/>
                   </svg>
-                </button>
-                <button type="button" class="mc-tool-dot-btn" data-demo-tip="剪辑插件中心：Premiere 一键装扩展 · FCP 免插件原生直连" aria-label="剪辑插件">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </span>
+                <span class="mc-tool-dot-btn" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
                     <line x1="20" y1="4" x2="8.12" y2="15.88"/>
                     <line x1="14.47" y1="14.48" x2="20" y2="20"/>
                     <line x1="8.12" y1="8.12" x2="12" y2="12"/>
                   </svg>
-                </button>
-                <button type="button" class="mc-remix-pill" id="demoRemixBtn">智能重混</button>
+                </span>
+                <span class="mc-remix-pill">开始智能混音</span>
               </div>
             </div>
 
@@ -155,14 +155,14 @@
             <div class="mc-body">
               <div class="mc-action-bar">
                 <div class="mc-action-left">
-                  <span class="pill pill-gold" id="demoStatusBadge">已完成混音 · 广播级达标</span>
+                  <span class="pill pill-gold">已完成混音 · 广播级达标</span>
                   <span class="mc-mini-pill">接缝已融合 3 处</span>
-                  <span class="mc-mini-pill">体检全通过</span>
+                  <span class="mc-mini-pill">播前体检全通过</span>
                 </div>
                 <div class="mc-action-right">
-                  <button type="button" class="mc-mini-pill" data-demo-tip="支持自由单选或多选导出 48kHz / 24-bit Mix 总轨与各独立分轨 WAV">导出 WAV</button>
-                  <button type="button" class="mc-mini-pill wechat" data-demo-tip="画面零重编码，1 秒替换混音直出 .m4v 发微信给客户审片">发微信 .m4v</button>
-                  <button type="button" class="mc-mini-pill fcp-return" data-demo-tip="一键送回 Final Cut Pro / Premiere，自动带回全轨音量曲线与原生效果链">一键送回 FCP</button>
+                  <span class="mc-mini-pill">导出 WAV</span>
+                  <span class="mc-mini-pill wechat">发微信 .m4v</span>
+                  <span class="mc-mini-pill fcp-return">一键送回 FCP</span>
                 </div>
               </div>
 
@@ -183,46 +183,43 @@
                   </svg>
                   <div class="mc-video-top">
                     <span class="mc-video-badge">16:9 同步画面</span>
-                    <span class="mc-video-tc" id="demoVideoTc">00:16.8 / 01:00.0</span>
+                    <span class="mc-video-tc">00:16.8 / 01:00.0</span>
                   </div>
                   <div class="mc-video-caption">
-                    <div class="mc-video-sub" id="demoSubtitle">“让每一帧画面，都有影院级呼吸感”</div>
-                    <div class="mc-video-progress"><i id="demoVideoBar"></i></div>
+                    <div class="mc-video-sub">“让每一帧画面，都有影院级呼吸感”</div>
+                    <div class="mc-video-progress"><i style="width:28%"></i></div>
                   </div>
                 </div>
 
                 <div class="mc-audio-col">
                   <div class="mc-audio-top">
-                    <div class="ab-switch" role="tablist" aria-label="A/B 实时试听对比">
-                      <button type="button" class="ab-btn" data-ab="before" id="demoBtnA"><span class="ab-dot">A</span>听原声</button>
-                      <button type="button" class="ab-btn active" data-ab="after" id="demoBtnB"><span class="ab-dot">B</span>听混音后</button>
+                    <div class="ab-switch" aria-hidden="true">
+                      <span class="ab-btn"><span class="ab-dot">A</span>听原声</span>
+                      <span class="ab-btn active"><span class="ab-dot">B</span>听混音后</span>
                     </div>
                     <div class="lufs-telemetry">
-                      <span class="lufs-badge" id="demoLufsReadout">-14.0 LUFS</span>
-                      <span id="demoPeakReadout">峰值 -1.1 dBTP</span>
+                      <span class="lufs-badge">-14.0 LUFS</span>
+                      <span>峰值 -1.1 dBTP</span>
                     </div>
                   </div>
 
                   <div class="mc-wave-row">
-                    <div class="mc-wave-wrap" id="demoWaveWrap" title="点击波形任意位置跳转试听">
-                      <canvas id="demoWaveCanvas" width="580" height="88"></canvas>
-                      <div class="mc-playhead" id="demoPlayhead"></div>
+                    <div class="mc-wave-wrap">
+                      <canvas id="demoWaveCanvas" width="580" height="88" aria-label="混音立体声声纹示意"></canvas>
+                      <div class="mc-playhead" style="left:28%"></div>
                     </div>
-                    <div class="mc-meters" aria-label="实时左右声道电平">
-                      <div class="mc-meter-col"><i id="demoMeterL"></i></div>
-                      <div class="mc-meter-col"><i id="demoMeterR"></i></div>
+                    <div class="mc-meters" aria-hidden="true">
+                      <div class="mc-meter-col"><i style="height:64%"></i></div>
+                      <div class="mc-meter-col"><i style="height:58%"></i></div>
                     </div>
                   </div>
 
                   <div class="mc-transport">
                     <div class="mc-transport-left">
-                      <button type="button" class="mc-play-btn" id="demoPlayBtn" aria-label="播放或暂停演示">
-                        <svg class="ic-play" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7.6 5.65c0-.88.96-1.42 1.71-.97l10.1 6.03c.73.44.73 1.5 0 1.94l-10.1 6.03c-.75.45-1.71-.09-1.71-.97V5.65z"/></svg>
-                        <svg class="ic-pause" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
-                      </button>
-                      <span class="mc-tc" id="demoTimecode">00:16.8 / 01:00.0</span>
+                      <span class="mc-tc">00:16.8 / 01:00.0</span>
+                      <span class="pill pill-neutral" style="padding:3px 9px;font-size:11px">空格播放 · Tab 秒切 A/B</span>
                     </div>
-                    <span class="mc-hint-tag">交互演示：点播放 / 切 A/B / 拖下方推子或点 AI 指令体验</span>
+                    <span class="mc-hint-tag">MixConform <span data-ver-tag>v9.0</span> 白金液态玻璃界面预览</span>
                   </div>
                 </div>
               </div>
@@ -236,37 +233,37 @@
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="9" x2="5" y2="15"/><line x1="9.5" y1="5" x2="9.5" y2="19"/><line x1="14.5" y1="7" x2="14.5" y2="17"/><line x1="19" y1="10" x2="19" y2="14"/></svg>
                       声音风格与 5 轨推子
                     </h3>
-                    <span class="pill pill-neutral" id="demoLoudnessStandard">网络交付 · -14 LUFS</span>
+                    <span class="pill pill-neutral">网络交付 · -14 LUFS</span>
                   </div>
 
-                  <div class="mc-preset-row" id="demoPresets">
-                    <button type="button" class="mc-preset-btn active" data-preset="autoSmart">✨ 智能自动判断</button>
-                    <button type="button" class="mc-preset-btn" data-preset="warmTVC">💛 温情叙事 TVC</button>
-                    <button type="button" class="mc-preset-btn" data-preset="kidsLively">🎈 儿童母婴活泼</button>
-                    <button type="button" class="mc-preset-btn" data-preset="rhythmicBrand">⚡ 潮流节奏大片</button>
-                    <button type="button" class="mc-preset-btn" data-preset="voicePunch">🎙️ 15s 直出口播</button>
+                  <div class="mc-preset-row">
+                    <span class="mc-preset-btn active">✨ 智能自动判断</span>
+                    <span class="mc-preset-btn">💛 温情叙事 TVC</span>
+                    <span class="mc-preset-btn">🎈 儿童母婴活泼</span>
+                    <span class="mc-preset-btn">⚡ 潮流节奏大片</span>
+                    <span class="mc-preset-btn">🎙️ 15s 直出口播</span>
                   </div>
 
-                  <div class="mc-faders" id="demoFaders">
+                  <div class="mc-faders">
                     <div class="mc-fader-pod">
-                      <div class="mc-fader-top"><span class="mc-fader-name">对白</span><span class="mc-fader-val" data-fader-val="dialogue">+0.0 dB</span></div>
-                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="dialogue" aria-label="对白音量微调">
+                      <div class="mc-fader-top"><span class="mc-fader-name">对白</span><span class="mc-fader-val">+1.2 dB</span></div>
+                      <div class="mc-static-track"><i style="width:62%"></i></div>
                     </div>
                     <div class="mc-fader-pod">
-                      <div class="mc-fader-top"><span class="mc-fader-name">同期</span><span class="mc-fader-val" data-fader-val="sync">+0.0 dB</span></div>
-                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="sync" aria-label="同期声音量微调">
+                      <div class="mc-fader-top"><span class="mc-fader-name">同期</span><span class="mc-fader-val">+0.0 dB</span></div>
+                      <div class="mc-static-track"><i style="width:50%"></i></div>
                     </div>
                     <div class="mc-fader-pod">
-                      <div class="mc-fader-top"><span class="mc-fader-name">音乐</span><span class="mc-fader-val" data-fader-val="music">+0.0 dB</span></div>
-                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="music" aria-label="音乐音量微调">
+                      <div class="mc-fader-top"><span class="mc-fader-name">音乐</span><span class="mc-fader-val">-0.5 dB</span></div>
+                      <div class="mc-static-track"><i style="width:46%"></i></div>
                     </div>
                     <div class="mc-fader-pod">
-                      <div class="mc-fader-top"><span class="mc-fader-name">动效</span><span class="mc-fader-val" data-fader-val="sfx">+0.0 dB</span></div>
-                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="0" data-fader="sfx" aria-label="动效音量微调">
+                      <div class="mc-fader-top"><span class="mc-fader-name">动效</span><span class="mc-fader-val">+0.8 dB</span></div>
+                      <div class="mc-static-track"><i style="width:58%"></i></div>
                     </div>
                     <div class="mc-fader-pod">
-                      <div class="mc-fader-top"><span class="mc-fader-name">环境</span><span class="mc-fader-val" data-fader-val="ambience">-0.5 dB</span></div>
-                      <input class="mc-slider" type="range" min="-6" max="6" step="0.5" value="-0.5" data-fader="ambience" aria-label="环境音量微调">
+                      <div class="mc-fader-top"><span class="mc-fader-name">环境</span><span class="mc-fader-val">-1.5 dB</span></div>
+                      <div class="mc-static-track"><i style="width:36%"></i></div>
                     </div>
                   </div>
                 </div>
@@ -281,21 +278,21 @@
                     <span class="pill pill-ok">本机离线推理</span>
                   </div>
 
-                  <p class="mc-ai-summary" id="demoAiSummary">
+                  <p class="mc-ai-summary">
                     ✨ 已自动识别温柔旁白与弦乐铺底：对白经棚录精修提亮 1.2 dB，音乐在说话句间采用 S 曲线柔和呼吸避让，3 处音乐剪辑硬切口已自动融合。
                   </p>
 
-                  <div class="mc-ai-chips" id="demoAiChips">
-                    <button type="button" class="mc-ai-chip" data-ai-prompt="musicUp">前6s音乐饱满</button>
-                    <button type="button" class="mc-ai-chip" data-ai-prompt="voiceClear">人声更清晰</button>
-                    <button type="button" class="mc-ai-chip" data-ai-prompt="softHigh">柔和不刺耳</button>
-                    <button type="button" class="mc-ai-chip" data-ai-prompt="sfxPunch">音效更突出</button>
+                  <div class="mc-ai-chips">
+                    <span class="mc-ai-chip">前6s音乐饱满</span>
+                    <span class="mc-ai-chip">人声更清晰</span>
+                    <span class="mc-ai-chip">柔和不刺耳</span>
+                    <span class="mc-ai-chip">音效更突出</span>
                   </div>
 
-                  <form class="mc-ai-input-row" id="demoAiForm">
-                    <input class="mc-ai-fake-input" id="demoAiInput" type="text" placeholder="像发微信一样提意见，例如：前6秒音乐加大，配音不变…">
-                    <button type="submit" class="mc-ai-send-btn">微调</button>
-                  </form>
+                  <div class="mc-ai-input-row">
+                    <div class="mc-ai-fake-input">像发微信一样提意见，例如：前6秒音乐加大，配音不变…</div>
+                    <span class="mc-ai-send-btn">微调</span>
+                  </div>
                 </div>
               </div>
             </div>
