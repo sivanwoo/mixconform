@@ -21,16 +21,16 @@
   };
 
   let currentManifest = {
-    version: '9.1',
-    build: '9.1',
+    version: '9.2',
+    build: '9.2',
     releaseDate: '2026-12-29',
-    notes: 'MixConform v9.1：修复同期声崩溃与对白响度偏移、修复 Apple Silicon 试听音画错位、升级真峰值限幅与 5.1 环绕下混、优化 FCP/Premiere 时间线写回与多 OP 切换、强化自更新回滚与下载校验，并全面修复界面响应与安全细节。',
-    appArchive: 'MixConform-v9.1.zip',
-    sha256: 'ef64eebe695e914f168cc90c7132a52a37315e412fc6e6f8daede12971bb296f',
-    sizeBytes: 2847495,
-    dmgArchive: 'MixConform-v9.1-macOS-AppleSilicon.dmg',
-    dmgSha256: '53248ad6aae2590ef323b4341407edfff4b706a2bcfc896e9fe421db9cb4ac36',
-    dmgSizeBytes: 3175340,
+    notes: '• 内存治理大升级：分阶段释放 Qwen3-Omni-30B 与 MLX 缓存，彻底解决从 Premiere 送入混音后内存暴涨导致 PR 卡死\n• 自动按实际内容输出轨数：空轨与极微弱底噪自动剔除，片子实际有几轨就出几轨，不再强行凑 4 轨\n• 精准区分环境声/同期声/VO：修复外接硬盘路径误判导致环境声进 VO 被拉爆，并自动跳过时间线旧导出分轨防重影\n• 新增自动更新提醒：启动与每 4 小时自动检查新版，提供液态玻璃更新弹窗、顶部提示条与跳过/稍后提醒（忙时自动延后）\n• Premiere 扩展插件同步升级至 9.2.0：支持静音轨状态同步',
+    appArchive: 'MixConform-v9.2.zip',
+    sha256: 'cdcb4cbbc639995d9a1c687cb33a1bfe361d28d11055b80bb0ed84e95a65b70f',
+    sizeBytes: 2877893,
+    dmgArchive: 'MixConform-v9.2-macOS-AppleSilicon.dmg',
+    dmgSha256: '909fa095004b32f953ff47414427cfd77ce9dfd95cfe45ac87eeb76c021427e8',
+    dmgSizeBytes: 3208429,
     minMacOS: '13.0',
   };
 
