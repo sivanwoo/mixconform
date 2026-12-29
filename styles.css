@@ -272,6 +272,7 @@ img, svg {
   font-size: 13.5px;
   font-weight: 520;
   color: var(--muted);
+  white-space: nowrap;
   transition: background 0.16s ease, color 0.16s ease;
 }
 
@@ -945,6 +946,7 @@ img, svg {
 
 .studio-window.is-static * {
   cursor: default;
+  pointer-events: none;
 }
 
 .mc-wave-wrap {
@@ -1259,6 +1261,7 @@ img, svg {
    ========================================================================== */
 .section {
   padding: 76px 0;
+  scroll-margin-top: 76px;
 }
 
 .section-head {
@@ -1969,6 +1972,12 @@ img, svg {
   }
 }
 
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .container {
     width: min(1120px, calc(100% - 28px));
@@ -1982,10 +1991,6 @@ img, svg {
   .site-nav {
     height: 54px;
     padding: 0 8px 0 12px;
-  }
-
-  .nav-links {
-    display: none;
   }
 
   .hero {
@@ -2036,6 +2041,40 @@ img, svg {
 
   .install-step-card {
     padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-nav-wrap {
+    padding: 0 10px;
+  }
+
+  .site-nav {
+    padding: 0 8px 0 10px;
+    gap: 8px;
+  }
+
+  .brand-wordmark {
+    font-size: 14px;
+  }
+
+  .brand-badge {
+    display: none;
+  }
+
+  .nav-cta-group .btn-sm {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .btn-lg {
+    padding: 12px 18px;
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    gap: 10px;
   }
 }
 

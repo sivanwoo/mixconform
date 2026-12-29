@@ -21,16 +21,16 @@
   };
 
   let currentManifest = {
-    version: '9.0',
-    build: '9.0',
+    version: '9.1',
+    build: '9.1',
     releaseDate: '2026-12-29',
-    notes: 'MixConform v9.0 正式版：零侧边栏液态玻璃界面、16:9 内嵌视频预览、迷你悬浮态、选区锁定、模型中心自由选配与软件一键热更新。',
-    appArchive: 'MixConform-v9.0.zip',
-    sha256: '351a465012d929a195297994db00f9deb59d5b8c41d507229f98fad08b76460c',
-    sizeBytes: 2715356,
-    dmgArchive: 'MixConform-v9.0-macOS-AppleSilicon.dmg',
-    dmgSha256: 'a3252351fc49b4dae2afc121890768d3d71a064575f2a7799e44d4f35a7dae4e',
-    dmgSizeBytes: 3052180,
+    notes: 'MixConform v9.1：修复同期声崩溃与对白响度偏移、修复 Apple Silicon 试听音画错位、升级真峰值限幅与 5.1 环绕下混、优化 FCP/Premiere 时间线写回与多 OP 切换、强化自更新回滚与下载校验，并全面修复界面响应与安全细节。',
+    appArchive: 'MixConform-v9.1.zip',
+    sha256: 'ef64eebe695e914f168cc90c7132a52a37315e412fc6e6f8daede12971bb296f',
+    sizeBytes: 2847495,
+    dmgArchive: 'MixConform-v9.1-macOS-AppleSilicon.dmg',
+    dmgSha256: '53248ad6aae2590ef323b4341407edfff4b706a2bcfc896e9fe421db9cb4ac36',
+    dmgSizeBytes: 3175340,
     minMacOS: '13.0',
   };
 
@@ -44,9 +44,55 @@
     return `${mb.toFixed(1)} MB`;
   }
 
+  function isSafeArchivePath(p, requiredExt) {
+    if (typeof p !== 'string') return false;
+    const trimmed = p.trim();
+    if (!trimmed || trimmed.startsWith('/') || trimmed.includes('..') || trimmed.includes('\\')) return false;
+    if (requiredExt && !trimmed.toLowerCase().endsWith(requiredExt)) return false;
+    return true;
+  }
+
+  function isValidSha256(s) {
+    return typeof s === 'string' && /^[0-9a-fA-F]{64}$/.test(s.trim());
+  }
+
+  function normalizeManifest(data) {
+    if (!data || typeof data !== 'object' || typeof data.version !== 'string' || !data.version.trim()) {
+      return null;
+    }
+    const ver = data.version.trim();
+    const fallbackDmg = `MixConform-v${ver}-macOS-AppleSilicon.dmg`;
+    const dmgArchive = isSafeArchivePath(data.dmgArchive, '.dmg') ? data.dmgArchive.trim() : fallbackDmg;
+    const appArchive = isSafeArchivePath(data.appArchive, '.zip') ? data.appArchive.trim() : '';
+    const dmgSha256 = isValidSha256(data.dmgSha256) ? data.dmgSha256.trim().toLowerCase() : '';
+    const sha256 = isValidSha256(data.sha256) ? data.sha256.trim().toLowerCase() : '';
+    const dmgSizeBytes = Number.isFinite(Number(data.dmgSizeBytes)) && Number(data.dmgSizeBytes) > 0
+      ? Number(data.dmgSizeBytes) : 0;
+    const sizeBytes = Number.isFinite(Number(data.sizeBytes)) && Number(data.sizeBytes) > 0
+      ? Number(data.sizeBytes) : 0;
+    return {
+      version: ver,
+      build: typeof data.build === 'string' && data.build.trim() ? data.build.trim() : ver,
+      releaseDate: typeof data.releaseDate === 'string' ? data.releaseDate.trim() : '',
+      notes: typeof data.notes === 'string' ? data.notes.trim() : '',
+      appArchive,
+      sha256,
+      sizeBytes,
+      dmgArchive,
+      dmgSha256,
+      dmgSizeBytes,
+      minMacOS: typeof data.minMacOS === 'string' && data.minMacOS.trim() ? data.minMacOS.trim() : '13.0',
+    };
+  }
+
   function buildDownloadUrl(hostKey, filename) {
     const host = MIRROR_HOSTS[hostKey] || MIRROR_HOSTS['hf-mirror'];
-    return `${host.base}/${REPO_ID}/resolve/main/${encodeURIComponent(filename)}`;
+    const encoded = String(filename || '')
+      .split('/')
+      .filter(Boolean)
+      .map(encodeURIComponent)
+      .join('/');
+    return `${host.base}/${REPO_ID}/resolve/main/${encoded}`;
   }
 
   function applyManifestToDOM(syncLabel) {
@@ -54,8 +100,9 @@
     const verLabel = `v${m.version}`;
     const dmgFile = m.dmgArchive || `MixConform-v${m.version}-macOS-AppleSilicon.dmg`;
     const dmgUrl = buildDownloadUrl(activeMirror, dmgFile);
-    const route = MIRROR_HOSTS[activeMirror];
+    const route = MIRROR_HOSTS[activeMirror] || MIRROR_HOSTS['hf-mirror'];
     const altUrl = buildDownloadUrl(route.altKey, dmgFile);
+    const repoUrl = `${route.base}/${REPO_ID}`;
 
     document.querySelectorAll('[data-ver-tag]').forEach((el) => {
       el.textContent = verLabel;
@@ -69,21 +116,30 @@
     document.querySelectorAll('[data-min-macos]').forEach((el) => {
       el.textContent = m.minMacOS || '13.0';
     });
-    document.querySelectorAll('[data-dmg-name]').forEach((el) => {
-      el.textContent = dmgFile;
-    });
     document.querySelectorAll('[data-dmg-link]').forEach((el) => {
       el.setAttribute('href', dmgUrl);
     });
+    document.querySelectorAll('[data-repo-link]').forEach((el) => {
+      el.setAttribute('href', repoUrl);
+    });
 
     const notesEl = document.getElementById('releaseNotesText');
-    if (notesEl && m.notes) notesEl.textContent = m.notes;
+    if (notesEl) notesEl.textContent = m.notes || `MixConform ${verLabel} 正式版更新。`;
 
     const dateEl = document.getElementById('releaseDateText');
-    if (dateEl && m.releaseDate) dateEl.textContent = m.releaseDate;
+    if (dateEl) dateEl.textContent = m.releaseDate || '—';
 
     const shaEl = document.getElementById('dmgShaText');
-    if (shaEl && m.dmgSha256) shaEl.textContent = `SHA-256: ${m.dmgSha256}`;
+    if (shaEl) {
+      const shaRow = shaEl.closest('.sha-row');
+      if (m.dmgSha256) {
+        shaEl.textContent = `SHA-256: ${m.dmgSha256}`;
+        if (shaRow) shaRow.style.display = '';
+      } else {
+        shaEl.textContent = '';
+        if (shaRow) shaRow.style.display = 'none';
+      }
+    }
 
     const routeNote = document.getElementById('activeRouteNote');
     if (routeNote) routeNote.textContent = `当前线路：${route.label}`;
@@ -124,9 +180,12 @@
         const url = `${MIRROR_HOSTS[c.key].base}/${REPO_ID}/raw/main/latest.json`;
         const data = await fetchJsonWithTimeout(url);
         if (data && data.version && (data.dmgArchive || data.appArchive)) {
-          currentManifest = { ...currentManifest, ...data };
-          applyManifestToDOM(c.label);
-          return;
+          const normalized = normalizeManifest(data);
+          if (normalized) {
+            currentManifest = normalized;
+            applyManifestToDOM(c.label);
+            return;
+          }
         }
       } catch (_) {
         // Silently fall through to next mirror or keep embedded fallback
@@ -176,12 +235,16 @@
 
     if (ok) {
       if (triggerBtn) {
-        const prev = triggerBtn.textContent;
+        if (!triggerBtn.dataset.origLabel) {
+          triggerBtn.dataset.origLabel = triggerBtn.textContent;
+        }
+        clearTimeout(triggerBtn._copyTimer);
         triggerBtn.textContent = '已复制 ✓';
         triggerBtn.classList.add('copied');
-        setTimeout(() => {
-          triggerBtn.textContent = prev;
+        triggerBtn._copyTimer = setTimeout(() => {
+          triggerBtn.textContent = triggerBtn.dataset.origLabel || '复制';
           triggerBtn.classList.remove('copied');
+          triggerBtn._copyTimer = null;
         }, 1800);
       }
       showToast('已复制到剪贴板');
@@ -295,8 +358,13 @@
   window.addEventListener('resize', drawStaticWaveform);
 
   /* =========================================================================
-     4. Boot
+     4. Boot & Exports
      ========================================================================= */
+  window.MixConformWebsite = {
+    normalizeManifest,
+    buildDownloadUrl,
+    formatBytes,
+  };
   applyManifestToDOM('正在核对最新版本清单…');
   drawStaticWaveform();
   syncLatestManifest();
