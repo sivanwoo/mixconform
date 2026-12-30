@@ -21,16 +21,16 @@
   };
 
   let currentManifest = {
-    version: '9.2.1',
-    build: '9.2.1',
+    version: '9.3.0',
+    build: '9.3.0',
     releaseDate: '2026-12-30',
-    notes: '• 严格遵循时间线角色分类：在 FCP 中区分了 vo 与 dialogue（或在 PR 中命名了 VO/同期 轨道）时，100% 按你的时间线分轨，不再把未重叠的同期声误并入 VO，回传 FCPXML 同步对齐\n• 自动按实际内容输出轨数：空轨与极微弱底噪自动剔除，并自动跳过时间线旧导出分轨防重影\n• 内存治理大升级：分阶段释放 Qwen3-Omni-30B 与 MLX 缓存，彻底解决 PR 送混卡死\n• 内置自动更新提醒：后台每 4 小时自动检查新版，支持液态玻璃更新弹窗、顶部提示条与一键升级（忙时自动延后）',
-    appArchive: 'MixConform-v9.2.1.zip',
-    sha256: '3393522f499a192528ecc1e461fe1f57577f3c4fbbab99400ea412c328f2b341',
-    sizeBytes: 2882562,
-    dmgArchive: 'MixConform-v9.2.1-macOS-AppleSilicon.dmg',
-    dmgSha256: '9e0bdc63a389b4dfc8927b285106c36fd605853ae330450bb4870a019c186a8c',
-    dmgSizeBytes: 3211323,
+    notes: '• 新增 DaVinci Resolve Studio 官方流程整合插件：在「剪辑插件」页一键免密码安装/更新/卸载，自动匹配本机 Resolve 19–21+ 接口组件\n• 达芬奇 ↔ MixConform 双向直连：在达芬奇「工作区 → 流程整合 → MixConform 自动混音」一键发送当前时间线（保留音轨名、立体声展开轨与静音状态），混完点「一键送回达芬奇」即可自动贴轨 0 帧对齐\n• 新增达芬奇无损版本切换与原生能力：支持「混音前原音轨 / MixConform V1 / V2」一键 A/B 秒切对比（绝不破坏原轨）、一键导入全轨音量曲线新时间线、一键仅对对白轨套用达芬奇原生人声隔离',
+    appArchive: 'MixConform-v9.3.0.zip',
+    sha256: '9f2e9ebe554e27ab0fce7b223f5158c119be970b8ee6c8a2ec867523c36e231b',
+    sizeBytes: 2943609,
+    dmgArchive: 'MixConform-v9.3.0-macOS-AppleSilicon.dmg',
+    dmgSha256: 'ef85c3761479f30150d4b36d625a979bad39576d3cdcf5d12b1cc18fcfc7be4b',
+    dmgSizeBytes: 3268958,
     minMacOS: '13.0',
   };
 

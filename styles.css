@@ -1387,6 +1387,19 @@ img, svg {
   gap: 18px;
 }
 
+.nle-card-wide {
+  grid-column: 1 / -1;
+}
+
+.nle-resolve-badge {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 6px 14px rgba(48, 68, 102, 0.2));
+}
+
 .nle-head {
   display: flex;
   align-items: center;
